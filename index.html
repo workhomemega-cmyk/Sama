@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sama — From Anmol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcf8f2;
+            --accent-pink: #d95368;
+            --accent-pink-hover: #c23b50;
+            --card-bg: #fffbf7;
+            --text-main: #4a3b3c;
+            --text-muted: #8c7879;
+            --shadow: 0 10px 30px rgba(217, 83, 104, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #1e1b1c;
+            background-image: radial-gradient(#3a3233 1px, transparent 1px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Device container supporting both Phone view and PC view */
+        .device-frame {
+            width: 100%;
+            max-width: 420px;
+            height: 850px;
+            max-height: 92vh;
+            background-color: var(--bg-color);
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 12px #2c2526;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 4px solid #4a3b3c;
+        }
+
+        @media (min-width: 768px) {
+            .device-frame {
+                max-width: 450px;
+                height: 880px;
+            }
+        }
+
+        /* Background floating sparkles/hearts */
+        .floating-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .float-item {
+            position: absolute;
+            opacity: 0.4;
+            animation: floatUp 8s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(900px) scale(0.6) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-50px) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Top header bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            z-index: 10;
+        }
+
+        .badge {
+            background: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-pink);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .music-btn {
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Content screens container */
+        .screen-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .screen.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        /* Typography & Components */
+        h1, h2 {
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h2 { font-size: 26px; }
+        p { color: var(--text-muted); font-size: 15px; line-height: 1.5; margin-bottom: 24px; }
+
+        .cute-card {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            color: var(--text-main);
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .primary-btn {
+            background-color: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(217, 83, 104, 0.35);
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .primary-btn:hover {
+            background-color: var(--accent-pink-hover);
+        }
+
+        .primary-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Screen 1: Welcome */
+        .cat-avatar {
+            width: 130px;
+            height: 130px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tag {
+            background: #ffebee;
+            color: var(--accent-pink);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        /* Screen 2: Envelope */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 260px;
+            height: 180px;
+            background: #f4d0cb;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            margin: 20px 0;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-top: 100px solid #e8bc16;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .wax-seal {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 3;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* Screen 3: Letter */
+        .letter-paper {
+            background: #fffdf9;
+            background-image: linear-gradient(#f0e6df 1px, transparent 1px);
+            background-size: 100% 28px;
+            padding: 30px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: left;
+            position: relative;
+            width: 100%;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .pen-icon {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 28px;
+        }
+
+        /* Screen 4: P.S. Postcards */
+        .postcards-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .postcard {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            width: 95px;
+            height: 120px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .postcard:hover {
+            transform: translateY(-5px);
+        }
+
+        .postcard.selected {
+            background: #ffebee;
+            border: 2px solid var(--accent-pink);
+        }
+
+        .postcard-img {
+            font-size: 36px;
+        }
+
+        .postcard-num {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-pink);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Screen 5: Photos / Memories */
+        .photo-polaroid {
+            background: white;
+            padding: 12px 12px 35px 12px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transform: rotate(-2deg);
+            width: 260px;
+            margin: 0 auto 20px auto;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #f7efe5;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        /* Screen 6: Match Game */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .game-card {
+            background: white;
+            aspect-ratio: 1;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+        }
+
+        .game-card.matched {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            pointer-events: none;
+        }
+
+        .game-card.selected {
+            border-color: var(--accent-pink);
+            background: #ffebee;
+        }
+
+        /* Screen 7: Mixtape */
+        .cassette {
+            background: #c62828;
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .cassette-inner {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .reel {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--text-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .spinning {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .song-item {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .song-item:hover {
+            transform: scale(1.02);
+        }
+
+        .song-info {
+            text-align: left;
+        }
+
+        .song-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .song-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Bottom envelope decoration */
+        .envelope-bottom {
+            height: 16px;
+            background: repeating-linear-gradient(45deg, #d95368, #d95368 15px, white 15px, white 30px, #4285f4 30px, #4285f4 45px);
+            width: 100%;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="device-frame">
+        <!-- Floating background elements -->
+        <div class="floating-bg" id="floatingBg"></div>
+
+        <!-- Top Navigation -->
+        <div class="top-bar">
+            <div class="badge">🌸 Special Gift for Sama</div>
+            <button class="music-btn" id="musicToggle" title="Toggle Music">🎵</button>
+        </div>
+
+        <!-- Screens Container -->
+        <div class="screen-container">
+
+            <!-- SCREEN 1: Welcome -->
+            <div class="screen active" id="screen-1">
+                <div class="tag">Happy Letter Day</div>
+                <div class="cat-avatar">🐱💌</div>
+                <h1 style="font-size: 28px;">Hii Sama,</h1>
+                <h2 style="color: var(--accent-pink); font-size: 32px; margin-top: -8px;">you've got a letter</h2>
+                <p style="margin-top: 10px;">Sealed with love and sent just to you by Anmol.</p>
+                <button class="primary-btn" onclick="nextScreen(2)">Open it</button>
+            </div>
+
+            <!-- SCREEN 2: Envelope Tap -->
+            <div class="screen" id="screen-2">
+                <h2>Sealed with love</h2>
+                <p>It's all yours. Go on, read it.</p>
+                <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">❤️</div>
+                </div>
+                <p style="font-size: 13px; margin-top: 10px;">Tap the seal to open</p>
+            </div>
+
+            <!-- SCREEN 3: The Letter -->
+            <div class="screen" id="screen-3">
+                <h2 style="align-self: flex-start; margin-bottom: 12px;">Dear Sama,</h2>
+                <div class="letter-paper">
+                    <p class="handwritten">
+                        I don't say it enough, so I'm writing it down: you make ordinary days feel like something worth keeping. Thank you for being such a wonderful presence in my life. — Anmol ✨
+                    </p>
+                    <div class="pen-icon">✒️</div>
+                </div>
+                <button class="primary-btn" style="margin-top: 24px;" onclick="nextScreen(4)">P.S. there's more</button>
+            </div>
+
+            <!-- SCREEN 4: P.S. Postcards -->
+            <div class="screen" id="screen-4">
+                <h2>A few P.S. for you</h2>
+                <p style="font-size: 13px;">Tap each postcard</p>
+                <div class="postcards-container">
+                    <div class="postcard" onclick="showPs(1)">
+                        <div class="postcard-num">1</div>
+                        <div class="postcard-img">💌</div>
+                        <div style="font-size: 12px; font-weight: 600;">Note 1</div>
+                    </div>
+                    <div class="postcard" onclick="showPs(2)">
+                        <div class="postcard-num">2</div>
+                        <div class="postcard-img">⭐</div>
+                        <div style="font-size: 12px; font-weight: 600;">Note 2</div>
+                    </div>
+                    <div class="postcard" onclick="showPs(3)">
+                        <div class="postcard-num">3</div>
+                        <div class="postcard-img">🌸</div>
+                        <div style="font-size: 12px; font-weight: 600;">Note 3</div>
+                    </div>
+                </div>
+
+                <div class="cute-card" id="psContentBox" style="min-height: 90px; display: flex; align-items: center; justify-content: center;">
+                    <p id="psText" style="margin: 0; font-family: 'Caveat', cursive; font-size: 20px; color: var(--text-main);">Tap any postcard above to read a little note!</p>
+                </div>
+
+                <button class="primary-btn hidden" id="toScreen5Btn" onclick="nextScreen(5)">There's a P.P.S.</button>
+            </div>
+
+            <!-- SCREEN 5: PPS Note -->
+            <div class="screen" id="screen-5">
+                <h2>One more secret</h2>
+                <div class="letter-paper" style="background: #fffdf9;">
+                    <p class="handwritten" style="text-align: center;">
+                        P.P.S. I still keep the first note you ever wrote me. I read it when I miss you. 🤍
+                    </p>
+                </div>
+                <button class="primary-btn" style="margin-top: 24px;" onclick="nextScreen(6)">Play a little game</button>
+            </div>
+
+            <!-- SCREEN 6: Match Game -->
+            <div class="screen" id="screen-6">
+                <h2>Match the stamps</h2>
+                <p style="font-size: 13px; margin-bottom: 15px;">Tap matching pairs to unlock our memories.</p>
+                <div class="game-grid" id="gameGrid">
+                    <!-- Cards generated via JS -->
+                </div>
+                <p id="gameStatus" style="font-size: 13px; font-weight: 600; color: var(--accent-pink);">Find the three pairs.</p>
+            </div>
+
+            <!-- SCREEN 7: Memories Polaroid -->
+            <div class="screen" id="screen-7">
+                <h2>Tucked in the envelope</h2>
+                <div class="photo-polaroid">
+                    <div class="photo-placeholder">🐱💖</div>
+                    <div style="margin-top: 10px; font-family: 'Caveat', cursive; font-size: 22px; color: var(--text-main);">Us &bull; Sama & Anmol</div>
+                </div>
+                <button class="primary-btn" onclick="nextScreen(8)">Our songs</button>
+            </div>
+
+            <!-- SCREEN 8: Mixtape -->
+            <div class="screen" id="screen-8">
+                <h2>I made you a mixtape</h2>
+                <div class="cassette">
+                    <div style="font-family: 'Caveat', cursive; font-size: 18px; text-align: left;">For Sama, on repeat</div>
+                    <div class="cassette-inner">
+                        <div class="reel spinning">⚙️</div>
+                        <div style="letter-spacing: 2px; font-weight: bold; color: var(--text-main); font-size: 12px;">ULTRA STEREO</div>
+                        <div class="reel spinning">⚙️</div>
+                    </div>
+                </div>
+
+                <div class="song-item" onclick="playSong('I love you • Akull')">
+                    <div class="song-info">
+                        <div class="song-title">1. I love you • Akull</div>
+                        <div class="song-desc">For every time I say it.</div>
+                    </div>
+                    <span>▶️</span>
+                </div>
+
+                <div class="song-item" onclick="playSong('Warm Sitar')">
+                    <div class="song-info">
+                        <div class="song-title">2. Warm Sitar</div>
+                        <div class="song-desc">For our long talks at night.</div>
+                    </div>
+                    <span>▶️</span>
+                </div>
+
+                <button class="primary-btn" style="margin-top: 10px;" onclick="nextScreen(9)">One last thing</button>
+            </div>
+
+            <!-- SCREEN 9: Final -->
+            <div class="screen" id="screen-9">
+                <div class="cat-avatar">✨</div>
+                <h2>Just like these stamps,</h2>
+                <p style="font-size: 18px; font-family: 'Caveat', cursive; color: var(--text-main);">we're a perfect match, Sama. Thank you for being you.</p>
+                <p style="font-size: 14px; margin-top: 10px;">— Always with you, Anmol 🤍</p>
+                <button class="primary-btn" onclick="nextScreen(1)">Replay Experience 💌</button>
+            </div>
+
+        </div>
+
+        <!-- Bottom decorative border -->
+        <div class="envelope-bottom"></div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 9;
+
+        function nextScreen(screenNum) {
+            document.getElementById(`screen-${currentScreen}`).classList.remove('active');
+            currentScreen = screenNum;
+            document.getElementById(`screen-${currentScreen}`).classList.add('active');
+        }
+
+        // Envelope interaction
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            env.classList.add('open');
+            setTimeout(() => {
+                nextScreen(3);
+                env.classList.remove('open');
+            }, 700);
+        }
+
+        // P.S. Notes
+        const psNotes = {
+            1: "P.S. I'd write you a letter every single day.",
+            2: "P.S. Your smile makes everything brighter.",
+            3: "P.S. You're my favorite notification."
+        };
+
+        let openedNotes = 0;
+        function showPs(num) {
+            document.getElementById('psText').innerText = psNotes[num];
+            // mark selected
+            event.currentTarget.classList.add('selected');
+            openedNotes++;
+            if (openedNotes >= 3) {
+                document.getElementById('toScreen5Btn').classList.remove('hidden');
+            }
+        }
+
+        // Match Game Setup
+        const symbols = ['💌', '🌸', '⭐', '💌', '🌸', '⭐'];
+        let shuffledSymbols = [...symbols].sort(() => Math.random() - 0.5);
+        let selectedCards = [];
+        let matchedPairs = 0;
+
+        function initGame() {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            shuffledSymbols.forEach((sym, index) => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.dataset.symbol = sym;
+                card.dataset.index = index;
+                card.innerText = '❓';
+                card.onclick = () => flipCard(card, sym, index);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card, sym, index) {
+            if (card.classList.contains('matched') || card.classList.contains('selected') || selectedCards.length >= 2) return;
+
+            card.innerText = sym;
+            card.classList.add('selected');
+            selectedCards.push({ card, sym, index });
+
+            if (selectedCards.length === 2) {
+                if (selectedCards[0].sym === selectedCards[1].sym && selectedCards[0].index !== selectedCards[1].index) {
+                    // Match!
+                    selectedCards.forEach(item => {
+                        item.card.classList.remove('selected');
+                        item.card.classList.add('matched');
+                    });
+                    selectedCards = [];
+                    matchedPairs++;
+                    if (matchedPairs === 3) {
+                        document.getElementById('gameStatus').innerText = "All matched! Opening memories...";
+                        setTimeout(() => nextScreen(7), 1200);
+                    }
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        selectedCards.forEach(item => {
+                            item.card.innerText = '❓';
+                            item.card.classList.remove('selected');
+                        });
+                        selectedCards = [];
+                    }, 800);
+                }
+            }
+        }
+
+        initGame();
+
+        // Floating background hearts & sparkles
+        const bg = document.getElementById('floatingBg');
+        const items = ['🌸', '🤍', '✨', '💌', '💖'];
+        for (let i = 0; i < 15; i++) {
+            const div = document.createElement('div');
+            div.className = 'float-item';
+            div.innerText = items[Math.floor(Math.random() * items.length)];
+            div.style.left = Math.random() * 100 + '%';
+            div.style.animationDuration = (6 + Math.random() * 6) + 's';
+            div.style.animationDelay = (Math.random() * 5) + 's';
+            div.style.fontSize = (14 + Math.random() * 16) + 'px';
+            bg.appendChild(div);
+        }
+
+        // Music toggle simulation
+        let musicPlaying = false;
+        document.getElementById('musicToggle').onclick = () => {
+            musicPlaying = !musicPlaying;
+            document.getElementById('musicToggle').innerText = musicPlaying ? '🔊' : '🎵';
+            alert(musicPlaying ? "Background romantic music playing for Sama 🎶" : "Music paused.");
+        };
+
+        function song(name) {
+            alert("Playing " + name + " for Sama 🎶");
+        }
+    </script>
+</body>
+</html>
